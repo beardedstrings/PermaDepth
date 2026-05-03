@@ -1,0 +1,6 @@
+# PermaDepth development dependencies — used for testing & tooling,
+# not needed to run the game.
+
+-r requirements.txt
+
+pytest>=8.0

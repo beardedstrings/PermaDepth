@@ -1,0 +1,171 @@
+# PermaDepth narration content.
+#
+# Each entry has:
+#   default    -- shown today and used as the fallback when no LLM
+#                 variant is available.
+#   llm_prompt -- offline instructions for an LLM to PRELOAD a batch
+#                 of varied responses (written to variants.toml). Live
+#                 LLM calls are not wired up yet.
+
+# ---------- Scenes (one-shot moments) ----------------------------------
+
+[scenes.wake_up]
+default = "You wake on cold stone. The air is damp and silent. A heavy door stands ajar nearby."
+llm_prompt = """
+A dark fantasy roguelike. The player just woke on the floor of a stone
+chamber with no memory of how they got there. A heavy door is partly
+open. Write 1-3 sentences in second person, present tense.
+Atmospheric but concise. Vary sensory details and door direction.
+No metaphors about destiny or fate.
+"""
+
+[scenes.first_step]
+default = "You take your first step into the unknown."
+llm_prompt = """
+First step after waking. One short sentence -- physical, grounded,
+slightly disoriented. No melodrama.
+"""
+
+[scenes.found_stairs]
+default = "Stairs descend into deeper darkness."
+llm_prompt = """
+Player has come within sight of a stone stairwell descending. One
+short sentence. Vary visual / auditory / tactile details.
+"""
+
+# ---------- Movement & doors ------------------------------------------
+
+[actions.bump_wall]
+default = "You bump into the wall."
+llm_prompt = """
+The player tried to walk into a stone wall. One short sentence;
+vary impact, sound, texture, or the player's reaction.
+"""
+
+[actions.open_door]
+default = "The door creaks open."
+llm_prompt = """
+The player walks into a closed wooden dungeon door and it swings open.
+One short sentence describing the motion or sound. Vary across rust,
+rot, drag, swing, sticky hinges.
+"""
+
+[actions.wait]
+default = "You wait."
+llm_prompt = """
+The player waited one turn. Brief sentence noting what they hear or
+feel while still. Under 12 words.
+"""
+
+[actions.dark_shuffle]
+default = "You shuffle forward in the dark."
+llm_prompt = """
+The player is moving without any light. They feel along walls and step
+carefully. One short sentence. Slow, blind, careful.
+"""
+
+# ---------- Search & info -------------------------------------------
+
+[actions.search_nothing]
+default = "You search the area and find nothing."
+llm_prompt = """
+The player searched their surroundings and found nothing. One brief
+sentence. Vary focus: walls, floor, listening, fingertips on stone.
+"""
+
+[actions.see_chest]
+default = "There is a chest here."
+
+[actions.see_torch_on_wall]
+default = "There is a torch on the wall here."
+
+# ---------- Torches & light ----------------------------------------
+
+[actions.take_torch_from_wall]
+default = "You take the torch from the wall."
+llm_prompt = """
+The player lifts a wall-mounted torch from its iron sconce. One short
+sentence; vary weight, heat, sconce sound, smoke trail.
+"""
+
+[actions.first_torch_lit]
+default = "You light the torch. Its flame steadies."
+llm_prompt = """
+The player has just lit their very first torch. One short sentence,
+quietly hopeful. The world around them grows visible.
+"""
+
+[actions.light_torch]
+default = "Your torch flares to life."
+llm_prompt = """
+The player lit a torch they were carrying. One short sentence about
+the flame catching.
+"""
+
+[actions.douse_torch]
+default = "You snuff the torch out."
+llm_prompt = """
+The player put their lit torch out. One short sentence; vary smoke,
+hiss, the abrupt loss of light.
+"""
+
+[actions.no_torch_to_light]
+default = "You have no unlit torches in your pack."
+
+[actions.already_lit]
+default = "You already have a torch lit."
+
+[actions.no_torch_to_douse]
+default = "You aren't holding a lit torch."
+
+[actions.torch_burns_out]
+default = "Your torch sputters and goes out."
+
+[actions.torch_full]
+default = "Your pack can't hold any more torches."
+llm_prompt = """
+The player tried to take a torch but is at the carry limit of ten.
+One short sentence -- pragmatic, mildly resigned.
+"""
+
+# ---------- Chests --------------------------------------------------
+
+[actions.chest_empty]
+default = "The chest is empty."
+
+[actions.chest_locked]
+default = "The chest is locked."
+
+[actions.chest_opened]
+default = "You open the chest."
+
+# ---------- UI strings (no LLM variants) ----------------------------
+
+[ui.help_header]
+default = "PermaDepth -- Controls"
+
+[ui.quit_confirm]
+default = "Really quit? (y/N)"
+
+[ui.too_small]
+default = "Please resize your terminal."
+
+[ui.console_help]
+default = "Console: help, where, heal, mana, tp X Y, level N, clear, reveal, light, torch, close"
+
+[actions.douse_wall_torch]
+default = "You snuff out the torch on the wall."
+
+[actions.relight_wall_torch]
+default = "You touch flame to the wall torch -- it catches."
+
+# ---------- Combat & monsters --------------------------------------
+
+[scenes.game_over]
+default = "You collapse. The dungeon claims another."
+
+[actions.see_ration]
+default = "There is a ration of food here."
+
+[actions.eat_ration]
+default = "You eat the ration. It steadies you."

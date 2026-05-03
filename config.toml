@@ -1,0 +1,270 @@
+# PermaDepth tunables. Edit and restart.
+
+[player]
+name           = "Adventurer"
+class          = "Rogue"
+hp_max         = 8
+strength       = 12
+dexterity      = 16
+constitution   = 14
+intelligence   = 10
+wisdom         = 10
+charisma       = 12
+# Base AC is now computed: 10 + DEX modifier + armor + shield.
+# (legacy 'ac' / 'attack_bonus' / damage fields below are unused but
+#  kept here for any old code paths; weapons drive the math now.)
+ac             = 10
+attack_bonus   = 0
+damage_die     = 4
+damage_dice    = 1
+damage_bonus   = 0
+weapon_name    = "dagger"
+
+[fov]
+torch_radius     = 8
+innate_radius    = 1
+innate_radius_sq = 2
+
+[movement]
+dark_turns_per_move = 3
+
+[torches]
+min_charges        = 3000
+max_charges        = 3600
+warning_threshold  = 60
+carry_limit        = 10
+
+[combat]
+crit_doubles_dice = true
+
+[rest]
+rest_in_place_turns      = 5
+passive_regen_turns      = 100
+spawn_room_regen_turns   = 3
+
+[hunger]
+start                = 10
+max                  = 10
+min_turns_per_drop   = 2000
+max_turns_per_drop   = 2400
+combat_penalty_min   = 100
+combat_penalty_max   = 200
+ration_restore_min   = 3
+ration_restore_max   = 4
+
+[corpse]
+zombify_after_turns      = 300
+burn_torch_charge_cost   = 10
+zombie_hp_bonus          = 2
+zombie_xp_bonus          = 1
+
+[crafting]
+ration_cost_rat_harvests = 10
+
+[monsters]
+spawn_interval                  = 100
+initial_count                   = 3
+initial_count_per_depth         = 2
+spawn_rats_base                 = 1
+spawn_rats_per_depth            = 1
+spawn_min_distance_from_player  = 10
+
+[monsters.rat]
+glyph             = "r"
+name              = "rat"
+color             = "red"
+hp_max            = 1
+hp_per_depth      = 1
+ac                = 10
+attack_bonus      = 0
+damage_die        = 1
+damage_dice       = 1
+damage_bonus      = 0
+damage_per_depth  = 1
+xp                = 1
+sight_range       = 12
+move_pause_min    = 2
+move_pause_max    = 3
+
+[dungeon]
+width                  = 120
+height                 = 60
+max_depth              = 20
+max_gen_attempts       = 32
+max_rooms              = 14
+room_min               = 5
+room_max               = 11
+chest_count_min        = 2
+chest_count_max        = 4
+spawn_torches          = 2
+other_room_torches     = 1
+door_chance            = 0.6
+
+[torches.brightness]
+# Held-torch state buckets, by remaining charges.
+bright_min     = 2000   # >= this: "Bright"
+steady_min     = 800    # >= this: "Steady"
+flickering_min = 100    # >= this: "Flickering"
+# Below flickering_min: "Dying"
+
+[chest]
+ac                 = 15
+hp_min             = 10
+hp_max             = 18
+pick_dc            = 13          # used once lockpicks land
+lock_chance        = 0.2         # fraction of chests that spawn locked
+
+[bash]
+noise_per_attempt        = 2.5   # percent added per swing
+spawn_min_distance       = 6     # how far away a noise-summon appears
+
+[items.leather_armor]
+ac_bonus                 = 1
+spawn_chests_per_level   = 1     # try to place this many per dungeon
+
+[crafting.ration_from_scraps]
+meat_scraps_cost         = 10    # was rat_harvests; renamed for generality
+
+# ---------- Weapons ------------------------------------------------
+
+[weapons.dagger]
+ability      = "dex"     # finesse weapon -- uses DEX
+proficient   = true
+damage_dice  = 1
+damage_die   = 4
+damage_bonus = 0
+# legacy attack_bonus/damage_bonus kept for compatibility:
+attack_bonus = 0
+
+[weapons.club]
+ability      = "str"
+proficient   = true
+damage_dice  = 1
+damage_die   = 4
+damage_bonus = 0
+attack_bonus = 0
+
+# ---------- Player leveling ---------------------------------------
+
+[player.leveling]
+hp_per_level = 5
+# Standard D&D 5e XP table for levels 1..20 (index 0 = "to reach level 1").
+xp_table = [0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000]
+
+# ---------- Rat (rebalanced; no longer scales by depth) -----------
+
+[monsters.rat_v2]
+glyph              = "r"
+name               = "rat"
+color              = "red"
+hp_min             = 1
+hp_max             = 3
+ac                 = 10
+attack_bonus       = 2
+damage_dice        = 1
+damage_die         = 1
+damage_bonus       = 0
+xp                 = 10
+sight_range        = 12
+move_pause_min     = 2
+move_pause_max     = 3
+appears_min_depth  = 1
+appears_max_depth  = 10
+gold_min           = 0
+gold_max           = 0
+
+[monsters.giant_rat]
+glyph              = "R"
+name               = "giant rat"
+color              = "red"
+hp_max             = 7
+ac                 = 13
+attack_bonus       = 5
+damage_dice        = 5
+damage_die         = 1
+damage_bonus       = 0
+xp                 = 25
+sight_range        = 12
+move_pause_min     = 2
+move_pause_max     = 3
+fixed_depth        = 3        # guaranteed appears once on this depth
+gold_min           = 1
+gold_max           = 6
+
+[monsters.goblin]
+glyph              = "g"
+name               = "goblin"
+color              = "green"
+hp_max             = 7
+ac                 = 12
+attack_bonus       = 4
+damage_dice        = 4
+damage_die         = 1
+damage_bonus       = 0
+xp                 = 25
+sight_range        = 12
+move_pause_min     = 2
+move_pause_max     = 3
+appears_after_player_level = 3
+appears_min_depth  = 1
+appears_max_depth  = 20
+gold_min           = 1
+gold_max           = 6
+
+# ---------- Items: potion + club placement ------------------------
+
+[items.potion_healing]
+spawn_chance_in_chest = 0.05
+guaranteed_on_depth   = 3
+heal_dice             = 2
+heal_die              = 4
+heal_bonus            = 4
+
+[items.club]
+spawn_depth           = 2     # guaranteed to appear in a chest on this depth
+
+# ---------- Shield (separate equipment slot from armor) ---------
+
+[items.shield]
+ac_bonus               = 2
+spawn_chests_per_level = 1
+
+# ---------- Leaderboard ----------------------------------------
+
+[leaderboard]
+file                   = "permadepth_scores.json"
+keep_top_n             = 10
+score_depth_multiplier = 100   # score = depth*N + gold + xp
+
+[chest.gold]
+chance     = 0.5
+amount_min = 1
+amount_max = 5
+
+[bash.spawn_rules]
+# Per-depth monster summons triggered when bash noise breaches the
+# threshold. Format: {depth_min, depth_max, kind, count}.
+# Depth 1-2: 3 rats. Depth 3: 1 giant rat. Anything else: 3 rats.
+default_kind  = "rat"
+default_count = 3
+
+[monsters.bat]
+glyph              = "B"
+name               = "bat"
+color              = "magenta"
+hp_max             = 1
+ac                 = 12
+attack_bonus       = 4
+damage_dice        = 1
+damage_die         = 1
+damage_bonus       = 0
+xp                 = 10
+sight_range        = 12
+move_pause_min     = 1
+move_pause_max     = 2
+appears_min_depth  = 1
+appears_max_depth  = 10
+swarm_size         = 3
+spawn_weight       = 1     # for the spawn pool: rats are 3, bats are 1
+gold_min           = 0
+gold_max           = 0

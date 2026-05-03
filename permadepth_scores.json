@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Adventurer",
+    "class": "Rogue",
+    "depth": 5,
+    "level": 3,
+    "xp": 1472,
+    "gold": 42,
+    "kills": 143,
+    "score": 2014,
+    "date": "2026-05-02T19:49"
+  },
+  {
+    "name": "Adventurer",
+    "class": "Rogue",
+    "depth": 4,
+    "level": 3,
+    "xp": 920,
+    "gold": 0,
+    "kills": 0,
+    "score": 1320,
+    "date": "2026-05-02T14:22"
+  },
+  {
+    "name": "Adventurer",
+    "class": "Rogue",
+    "depth": 1,
+    "level": 3,
+    "xp": 920,
+    "gold": 0,
+    "kills": 0,
+    "score": 1020,
+    "date": "2026-05-02T14:22"
+  }
+]

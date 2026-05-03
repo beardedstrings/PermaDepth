@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+
+*.egg-info/
+
+# Virtual Environments
+.venv/
+venv/
+.env
+
+# Generated LLM variants — produced offline, not source.
+variants.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+saves/
+temp/

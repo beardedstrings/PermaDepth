@@ -1,0 +1,8 @@
+# PermaDepth runtime dependencies.
+#
+# The game runs on the Python standard library alone for Python 3.11+.
+# On older Pythons we backport tomllib via tomli (same code, just
+# packaged for older versions). The environment marker means tomli is
+# only installed when needed.
+
+tomli>=2.0.1; python_version < "3.11"
